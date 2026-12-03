@@ -26,8 +26,19 @@ module AliyunIntelligentCaptcha
       @client = nil
     end
 
-    def verify(...)
-      client.verify(...)
+    def verify(endpoint: nil, region: nil, **kwargs)
+      target_endpoint = endpoint || build_endpoint(region)
+      return client.verify(**kwargs) if target_endpoint.nil?
+
+      Client.new(**configuration.to_h.merge(endpoint: target_endpoint)).verify(**kwargs)
+    end
+
+    private
+
+    def build_endpoint(region)
+      return nil if region.nil?
+
+      Configuration.endpoint_for(region)
     end
   end
 end
