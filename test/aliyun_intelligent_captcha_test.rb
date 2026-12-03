@@ -28,7 +28,7 @@ class AliyunIntelligentCaptchaTest < Minitest::Test
     assert_match(/\AACS3-HMAC-SHA256 Credential=ak,/, captured[:request]["Authorization"])
     assert_equal(
       { "CaptchaVerifyParam" => "token", "RemoteIp" => "127.0.0.1", "SceneId" => "scene" },
-      JSON.parse(captured[:request].body)
+      URI.decode_www_form(captured[:request].body).to_h
     )
   end
 
