@@ -1,0 +1,9 @@
+# Build artifacts
+/pkg/
+*.gem
+
+# Editor / tooling
+/.ruby-lsp/
+
+# OS
+.DS_Store
